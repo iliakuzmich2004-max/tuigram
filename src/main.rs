@@ -51,6 +51,13 @@ use crossterm::event::{
 use crossterm::execute;
 use ratatui_image::picker::Picker;
 
+// glibc's malloc keeps freed memory in per-thread arenas, and with the
+// thread count tokio and TDLib run, RSS grows well past live usage.
+// mimalloc returns memory to the OS eagerly and has no per-thread arenas
+// to fragment; the change is allocator-only, behavior is untouched.
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 #[tokio::main]
 async fn main() -> Result<()> {
     // A missing .env is fine: the variables can also come from the shell.
