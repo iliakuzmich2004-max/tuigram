@@ -195,9 +195,7 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
             "Откройте чат с человеком, чтобы начать с ним секретный чат"
         }
         "Open a chat to make a poll in" => "Откройте чат, чтобы создать в нём опрос",
-        "Polls can't be sent in secret chats" => {
-            "В секретных чатах нельзя отправлять опросы"
-        }
+        "Polls can't be sent in secret chats" => "В секретных чатах нельзя отправлять опросы",
         "Bots can't be in secret chats" => "С ботами нельзя вести секретные чаты",
         "Start a secret chat?" => "Начать секретный чат?",
         "Open a secret chat first (:secret starts one)" => {
@@ -709,8 +707,8 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         // ui/help.rs
         "Everywhere" => "Везде",
         "This help, and settings" => "Эта справка и настройки",
-        "Type a command: info, secret, key, timer, leave, proxy or logout" => {
-            "Команда: info, secret, key, timer, leave, proxy или logout"
+        "Type a command: info, poll, secret, key, timer, leave, proxy or logout" => {
+            "Команда: info, poll, secret, key, timer, leave, proxy или logout"
         }
         "Find a chat or person: a name, @username or t.me link" => {
             "Найти чат или человека: имя, @username или ссылка t.me"

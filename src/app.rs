@@ -10648,10 +10648,7 @@ mod tests {
         let mut app = test_app("poll-secret");
         app.open = None;
         command(&mut app, "poll");
-        assert_eq!(
-            app.status.as_deref(),
-            Some("Open a chat to make a poll in")
-        );
+        assert_eq!(app.status.as_deref(), Some("Open a chat to make a poll in"));
         assert!(app.prompt.is_none());
 
         open_chardy(&mut app, Some(crate::secret::SecretState::Ready));
