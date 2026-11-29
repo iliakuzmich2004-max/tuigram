@@ -199,7 +199,7 @@ The status bar always shows the keys for where you are. The essentials:
 | `a` | Archive the selected chat, or in the archive, move it back to the main list |
 | `s` | Find a chat or person: type a name, an `@username` or a `t.me` link, then `Enter` opens it. In a public group or channel you're not in, `i` asks to join |
 | `Ctrl-r` | Resize the panes: `h` / `l` move the line between them left / right, `=` puts it back as at first, `Enter` keeps it (also next time), `Esc` cancels. In a forum's topics, it resizes their pane |
-| `:` | Run a command, typed in full (`Tab` completes the name, and goes on to the next one that fits): `:leave` leaves the group or channel, or ends a secret chat (asks first), `:logout` logs out of Telegram on this computer (asks first), `:info` shows what the chat is and who's in it, `:proxy` sets a [proxy](#proxy), and `:secret`, `:key` and `:timer` for [secret chats](#secret-chats) |
+| `:` | Run a command, typed in full (`Tab` completes the name, and goes on to the next one that fits): `:leave` leaves the group or channel, or ends a secret chat (asks first), `:logout` logs out of Telegram on this computer (asks first), `:info` shows what the chat is and who's in it, `:proxy` sets a [proxy](#proxy), `:schedule` sends what's written later, at a time you set (`18:30`, `2026-12-31 09:00` or `+45` minutes), and `:secret`, `:key` and `:timer` for [secret chats](#secret-chats) |
 | `?` | Every shortcut, plus settings and themes |
 | `q` | Quit |
 
