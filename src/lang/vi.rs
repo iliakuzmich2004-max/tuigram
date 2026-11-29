@@ -77,6 +77,9 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         "Log out of Telegram on this computer (asks first)" => {
             "Đăng xuất Telegram trên máy tính này (hỏi trước)"
         }
+        "Make a poll in this chat: question, answers, flags" => {
+            "Tạo cuộc bình chọn trong cuộc trò chuyện này: câu hỏi, các lựa chọn, cờ"
+        }
         "Connect through a proxy where Telegram is blocked, or directly" => {
             "Kết nối qua proxy ở nơi Telegram bị chặn, hoặc kết nối trực tiếp"
         }
@@ -211,6 +214,12 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         }
         "Write the message first, then :schedule when to send it" => {
             "Hãy viết tin nhắn trước, rồi dùng :schedule để đặt giờ gửi"
+        }
+        "Open a chat to make a poll in" => {
+            "Hãy mở một cuộc trò chuyện để tạo cuộc bình chọn trong đó"
+        }
+        "Polls can't be sent in secret chats" => {
+            "Không thể gửi cuộc bình chọn trong cuộc trò chuyện bí mật"
         }
         "Bots can't be in secret chats" => "Bot không thể tham gia cuộc trò chuyện bí mật",
         "Start a secret chat?" => "Bắt đầu cuộc trò chuyện bí mật?",
@@ -512,6 +521,11 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         "pick several" => "chọn nhiều",
         "closed" => "đã kết thúc",
         "quiz|This poll is closed" => "Câu đố này đã kết thúc",
+        "A poll needs a question" => "Cuộc bình chọn cần một câu hỏi",
+        "A poll takes at least {min} answers" => "Cuộc bình chọn cần ít nhất {min} lựa chọn",
+        "Poll flags are only a (anonymous) and m (several answers)" => {
+            "Cờ bình chọn chỉ gồm a (ẩn danh) và m (chọn nhiều)"
+        }
         // proxy.rs
         "{kind} proxy {address}" => "proxy {kind} {address}",
         "The link has no secret" => "Liên kết không có khóa bí mật",
@@ -673,8 +687,8 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         // ui/help.rs
         "Everywhere" => "Mọi nơi",
         "This help, and settings" => "Trợ giúp này và cài đặt",
-        "Type a command: info, secret, key, timer, schedule, leave, proxy or logout" => {
-            "Gõ lệnh: info, secret, key, timer, schedule, leave, proxy hoặc logout"
+        "Type a command: info, poll, secret, key, timer, schedule, leave, proxy or logout" => {
+            "Gõ lệnh: info, poll, secret, key, timer, schedule, leave, proxy hoặc logout"
         }
         "Send what's written later: HH:MM, YYYY-MM-DD HH:MM or +N minutes" => {
             "Gửi nội dung đã viết muộn hơn: HH:MM, YYYY-MM-DD HH:MM hoặc +N phút"
@@ -1178,6 +1192,16 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         }
         "  socks5://, http:// or t.me/proxy link · `Enter` use it, empty for none · `Esc` cancel " => {
             "  liên kết socks5://, http:// hoặc t.me/proxy · `Enter` dùng, để trống nếu không dùng · `Esc` hủy "
+        }
+        " POLL " => " BÌNH CHỌN ",
+        "  the question · `Enter` next · `Esc` cancel " => {
+            "  câu hỏi · `Enter` tiếp · `Esc` hủy "
+        }
+        "  an answer · `Enter` adds it, empty `Enter` ends them · `Esc` cancel " => {
+            "  một lựa chọn · `Enter` thêm, `Enter` trống để xong · `Esc` hủy "
+        }
+        "  `a` anonymous · `m` several answers · `Enter` send · `Esc` cancel " => {
+            "  `a` ẩn danh · `m` chọn nhiều · `Enter` gửi · `Esc` hủy "
         }
         " Commands · Tab completes " => " Lệnh · Tab để điền tiếp ",
         " Matches · type more, then Tab " => " Kết quả khớp · gõ thêm rồi nhấn Tab ",
