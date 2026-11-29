@@ -21,7 +21,9 @@ const SHORTCUTS: &[(&str, &[(&str, &str)])] = &[
             ("?", lang::key("This help, and settings")),
             (
                 ":",
-                lang::key("Type a command: info, poll, secret, key, timer, schedule, leave, proxy or logout"),
+                lang::key(
+                    "Type a command: info, poll, secret, key, timer, schedule, leave, proxy or logout",
+                ),
             ),
             (
                 "s",
@@ -169,6 +171,10 @@ const SHORTCUTS: &[(&str, &[(&str, &str)])] = &[
             (
                 "a",
                 lang::key("Attach a file by its path (Tab completes it)"),
+            ),
+            (
+                "V",
+                lang::key("Record a voice message: V again stops it, y sends it"),
             ),
             (
                 "p",
