@@ -38,7 +38,7 @@ use crate::motion::{self, Motion};
 use crate::notify::{self, Note, Notifications, Notifier};
 use crate::picker::{self, ChatPicker, Choice, Purpose};
 use crate::pins::{PinMenu, Pinned, PinnedMenu, Place};
-use crate::poll::{Vote, VoteMenu};
+use crate::poll::{PollDraft, PollFlags, PollStep, Vote, VoteMenu};
 use crate::proxy;
 use crate::reactions::{self, ReactMenu, ReactionKind};
 use crate::search::{self, MediaMenu, MessageSearch, Who};
@@ -620,6 +620,8 @@ pub enum PromptKind {
     Attach,
     /// `:proxy`: the link of the proxy to connect through.
     Proxy,
+    /// `:poll`: a line of the poll being made.
+    Poll(PollStep),
 }
 
 /// The prompt in the status bar. Searching chats filters the list as you
@@ -637,6 +639,8 @@ pub struct Prompt {
     /// The chat filter and cursor from before, which Esc puts back.
     previous_filter: String,
     previous_selected: Option<i64>,
+    /// `:poll`: what's gathered so far, kept between the wizard's prompts.
+    poll: Option<PollDraft>,
 }
 
 impl Prompt {
@@ -710,17 +714,19 @@ pub enum Command {
     Key,
     Leave,
     Logout,
+    Poll,
     Proxy,
     Secret,
     Timer,
 }
 
 impl Command {
-    pub const ALL: [Command; 7] = [
+    pub const ALL: [Command; 8] = [
         Command::Info,
         Command::Key,
         Command::Leave,
         Command::Logout,
+        Command::Poll,
         Command::Proxy,
         Command::Secret,
         Command::Timer,
@@ -732,6 +738,7 @@ impl Command {
             Command::Key => "key",
             Command::Leave => "leave",
             Command::Logout => "logout",
+            Command::Poll => "poll",
             Command::Proxy => "proxy",
             Command::Secret => "secret",
             Command::Timer => "timer",
@@ -746,6 +753,7 @@ impl Command {
                 lang::t("Leave this group or channel, or end a secret chat (asks first)")
             }
             Command::Logout => lang::t("Log out of Telegram on this computer (asks first)"),
+            Command::Poll => lang::t("Make a poll in this chat: question, answers, flags"),
             Command::Proxy => {
                 lang::t("Connect through a proxy where Telegram is blocked, or directly")
             }
@@ -3481,6 +3489,7 @@ impl App {
             tabbed: None,
             previous_filter: self.chats.filter().to_string(),
             previous_selected: self.selected,
+            poll: None,
         });
     }
 
@@ -3595,12 +3604,15 @@ impl App {
             }
             PromptKind::Proxy if !submit => {}
             PromptKind::Proxy => self.ask_to_change_proxy(&query),
+            PromptKind::Poll(_) if !submit => {}
+            PromptKind::Poll(step) => self.on_poll_step(step, prompt, &query),
             PromptKind::Command if !submit || query.is_empty() => {}
             PromptKind::Command => match Command::parse(&query) {
                 Some(Command::Info) => self.open_chat_info(),
                 Some(Command::Key) => self.show_key(),
                 Some(Command::Leave) => self.ask_to_leave(),
                 Some(Command::Logout) => self.ask_to_log_out(),
+                Some(Command::Poll) => self.start_poll(),
                 Some(Command::Proxy) => self.open_proxy_prompt(),
                 Some(Command::Secret) => self.ask_secret_chat(),
                 Some(Command::Timer) => self.open_timer_menu(),
@@ -7528,6 +7540,67 @@ impl App {
         }
     }
 
+    /// `:poll`: starts the wizard that asks for the poll's question, then
+    /// its answers one at a time, then its flags, in the status bar prompt.
+    fn start_poll(&mut self) {
+        let Some(open) = &self.open else {
+            self.status = Some(lang::t("Open a chat to make a poll in").into());
+            return;
+        };
+        if self.chats.is_secret(open.chat_id) {
+            self.status = Some(lang::t("Polls can't be sent in secret chats").into());
+            return;
+        }
+        self.open_poll_prompt(PollStep::Question, PollDraft::default());
+    }
+
+    /// Asks for the next line of the poll, keeping what was gathered.
+    fn open_poll_prompt(&mut self, step: PollStep, draft: PollDraft) {
+        self.open_prompt(PromptKind::Poll(step));
+        if let Some(prompt) = self.prompt.as_mut() {
+            prompt.poll = Some(draft);
+            // Anonymous to start with: delete the `a` for a public poll.
+            if step == PollStep::Flags {
+                prompt.input = prompt_input("a");
+            }
+        }
+    }
+
+    /// A line of the `:poll` wizard: on to the next step, or the poll sent
+    /// at the last one. A line that doesn't fit keeps its step, saying
+    /// why, with what's typed still there to fix.
+    fn on_poll_step(&mut self, step: PollStep, mut prompt: Prompt, query: &str) {
+        let mut draft = prompt.poll.take().unwrap_or_default();
+        let next = match step {
+            PollStep::Question => draft.set_question(query),
+            PollStep::Answer => draft.add_answer(query),
+            PollStep::Flags => match PollFlags::parse(query) {
+                Ok(flags) => {
+                    if let Some(open) = &self.open {
+                        self.tg.send_poll(
+                            open.chat_id,
+                            open.topic,
+                            draft.question,
+                            draft.answers,
+                            flags.anonymous,
+                            flags.several,
+                        );
+                    }
+                    return;
+                }
+                Err(why) => Err(why),
+            },
+        };
+        match next {
+            Ok(next) => self.open_poll_prompt(next, draft),
+            Err(why) => {
+                self.status = Some(why);
+                prompt.poll = Some(draft);
+                self.prompt = Some(prompt);
+            }
+        }
+    }
+
     /// Enter in `:proxy`: asks before changing the proxy, as for a link in a
     /// message, since a paste can arrive as keys (always on Windows, which
     /// has no bracketed paste) and type `:proxy`, a link and Enter.
@@ -10500,6 +10573,94 @@ mod tests {
             press(app, KeyCode::Char(c), KeyModifiers::NONE);
         }
         press(app, KeyCode::Enter, KeyModifiers::NONE);
+    }
+
+    #[test]
+    fn poll_asks_for_its_question_answers_and_flags_and_sends_it() {
+        crate::tg::quiet();
+        let mut app = test_app("poll");
+        let none = KeyModifiers::NONE;
+        let at = |app: &App, step| {
+            app.prompt
+                .as_ref()
+                .is_some_and(|p| p.kind == PromptKind::Poll(step))
+        };
+        let type_in = |app: &mut App, text: &str| {
+            for c in text.chars() {
+                press(app, KeyCode::Char(c), none);
+            }
+            press(app, KeyCode::Enter, none);
+        };
+
+        // Tab completes the command's name.
+        press(&mut app, KeyCode::Char(':'), none);
+        for c in "po".chars() {
+            press(&mut app, KeyCode::Char(c), none);
+        }
+        press(&mut app, KeyCode::Tab, none);
+        assert_eq!(app.prompt.as_ref().unwrap().query(), "poll");
+        press(&mut app, KeyCode::Enter, none);
+        assert!(at(&app, PollStep::Question));
+
+        // An empty question stays, saying why.
+        press(&mut app, KeyCode::Enter, none);
+        assert_eq!(app.status.as_deref(), Some("A poll needs a question"));
+        assert!(at(&app, PollStep::Question));
+
+        type_in(&mut app, "Lunch?");
+        assert!(at(&app, PollStep::Answer));
+
+        // One answer isn't enough for the empty line that ends them.
+        type_in(&mut app, "Pizza");
+        press(&mut app, KeyCode::Enter, none);
+        assert_eq!(
+            app.status.as_deref(),
+            Some("A poll takes at least 2 answers")
+        );
+        assert!(at(&app, PollStep::Answer));
+
+        type_in(&mut app, "Sushi");
+        press(&mut app, KeyCode::Enter, none);
+        let Some(prompt) = app.prompt.as_ref() else {
+            panic!("asking for the flags")
+        };
+        assert!(prompt.kind == PromptKind::Poll(PollStep::Flags));
+        assert_eq!(prompt.query(), "a", "anonymous to start with");
+
+        // A letter that isn't a flag stays, saying which are.
+        press(&mut app, KeyCode::Char('x'), none);
+        press(&mut app, KeyCode::Enter, none);
+        assert_eq!(
+            app.status.as_deref(),
+            Some("Poll flags are only a (anonymous) and m (several answers)")
+        );
+        assert!(at(&app, PollStep::Flags));
+
+        // Fixed, the flags as prefilled send it: anonymous, one answer.
+        press(&mut app, KeyCode::Backspace, none);
+        press(&mut app, KeyCode::Enter, none);
+        assert!(app.prompt.is_none(), "sent: the wizard is done");
+        assert!(app.status.is_none());
+    }
+
+    #[test]
+    fn poll_needs_a_chat_that_isnt_secret() {
+        let mut app = test_app("poll-secret");
+        app.open = None;
+        command(&mut app, "poll");
+        assert_eq!(
+            app.status.as_deref(),
+            Some("Open a chat to make a poll in")
+        );
+        assert!(app.prompt.is_none());
+
+        open_chardy(&mut app, Some(crate::secret::SecretState::Ready));
+        command(&mut app, "poll");
+        assert_eq!(
+            app.status.as_deref(),
+            Some("Polls can't be sent in secret chats")
+        );
+        assert!(app.prompt.is_none());
     }
 
     /// Adds a chat with Chardy, user 2: a plain one with id 500, or with

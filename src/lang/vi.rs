@@ -76,6 +76,9 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         "Log out of Telegram on this computer (asks first)" => {
             "Đăng xuất Telegram trên máy tính này (hỏi trước)"
         }
+        "Make a poll in this chat: question, answers, flags" => {
+            "Tạo cuộc bình chọn trong cuộc trò chuyện này: câu hỏi, các lựa chọn, cờ"
+        }
         "Connect through a proxy where Telegram is blocked, or directly" => {
             "Kết nối qua proxy ở nơi Telegram bị chặn, hoặc kết nối trực tiếp"
         }
@@ -186,6 +189,12 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         "Its messages stop coming to you." => "Bạn sẽ không nhận được tin nhắn của nhóm nữa.",
         "Open a chat with someone to start a secret chat with them" => {
             "Hãy mở cuộc trò chuyện với một người để bắt đầu cuộc trò chuyện bí mật với họ"
+        }
+        "Open a chat to make a poll in" => {
+            "Hãy mở một cuộc trò chuyện để tạo cuộc bình chọn trong đó"
+        }
+        "Polls can't be sent in secret chats" => {
+            "Không thể gửi cuộc bình chọn trong cuộc trò chuyện bí mật"
         }
         "Bots can't be in secret chats" => "Bot không thể tham gia cuộc trò chuyện bí mật",
         "Start a secret chat?" => "Bắt đầu cuộc trò chuyện bí mật?",
@@ -487,6 +496,13 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         "pick several" => "chọn nhiều",
         "closed" => "đã kết thúc",
         "quiz|This poll is closed" => "Câu đố này đã kết thúc",
+        "A poll needs a question" => "Cuộc bình chọn cần một câu hỏi",
+        "A poll takes at least {min} answers" => {
+            "Cuộc bình chọn cần ít nhất {min} lựa chọn"
+        }
+        "Poll flags are only a (anonymous) and m (several answers)" => {
+            "Cờ bình chọn chỉ gồm a (ẩn danh) và m (chọn nhiều)"
+        }
         // proxy.rs
         "{kind} proxy {address}" => "proxy {kind} {address}",
         "The link has no secret" => "Liên kết không có khóa bí mật",
@@ -1137,6 +1153,16 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         " PROXY " => " PROXY ",
         "  socks5://, http:// or t.me/proxy link · `Enter` use it, empty for none · `Esc` cancel " => {
             "  liên kết socks5://, http:// hoặc t.me/proxy · `Enter` dùng, để trống nếu không dùng · `Esc` hủy "
+        }
+        " POLL " => " BÌNH CHỌN ",
+        "  the question · `Enter` next · `Esc` cancel " => {
+            "  câu hỏi · `Enter` tiếp · `Esc` hủy "
+        }
+        "  an answer · `Enter` adds it, empty `Enter` ends them · `Esc` cancel " => {
+            "  một lựa chọn · `Enter` thêm, `Enter` trống để xong · `Esc` hủy "
+        }
+        "  `a` anonymous · `m` several answers · `Enter` send · `Esc` cancel " => {
+            "  `a` ẩn danh · `m` chọn nhiều · `Enter` gửi · `Esc` hủy "
         }
         " Commands · Tab completes " => " Lệnh · Tab để điền tiếp ",
         " Matches · type more, then Tab " => " Kết quả khớp · gõ thêm rồi nhấn Tab ",

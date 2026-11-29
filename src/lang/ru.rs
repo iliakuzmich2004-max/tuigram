@@ -80,6 +80,9 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         "Log out of Telegram on this computer (asks first)" => {
             "Выйти из аккаунта Telegram на этом компьютере (с подтверждением)"
         }
+        "Make a poll in this chat: question, answers, flags" => {
+            "Создать опрос в этом чате: вопрос, ответы, флаги"
+        }
         "Connect through a proxy where Telegram is blocked, or directly" => {
             "Подключаться через прокси, где Telegram заблокирован, или напрямую"
         }
@@ -190,6 +193,10 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         "Its messages stop coming to you." => "Её сообщения перестанут к вам приходить.",
         "Open a chat with someone to start a secret chat with them" => {
             "Откройте чат с человеком, чтобы начать с ним секретный чат"
+        }
+        "Open a chat to make a poll in" => "Откройте чат, чтобы создать в нём опрос",
+        "Polls can't be sent in secret chats" => {
+            "В секретных чатах нельзя отправлять опросы"
         }
         "Bots can't be in secret chats" => "С ботами нельзя вести секретные чаты",
         "Start a secret chat?" => "Начать секретный чат?",
@@ -510,6 +517,11 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         "closed" => "завершён",
         "quiz|This poll is closed" => "Эта викторина завершена",
         "quiz|closed" => "завершена",
+        "A poll needs a question" => "В опросе нужен вопрос",
+        "A poll takes at least {min} answers" => "В опросе должно быть минимум {min} ответа",
+        "Poll flags are only a (anonymous) and m (several answers)" => {
+            "Флаги опроса — только a (анонимный) и m (несколько ответов)"
+        }
         // proxy.rs
         "{kind} proxy {address}" => "прокси {kind} {address}",
         "The link has no secret" => "В ссылке нет секрета",
@@ -1186,6 +1198,16 @@ pub(super) fn text(en: &str) -> Option<&'static str> {
         " PROXY " => " ПРОКСИ ",
         "  socks5://, http:// or t.me/proxy link · `Enter` use it, empty for none · `Esc` cancel " => {
             "  ссылка socks5://, http:// или t.me/proxy · `Enter` использовать, пусто — без прокси · `Esc` отмена "
+        }
+        " POLL " => " ОПРОС ",
+        "  the question · `Enter` next · `Esc` cancel " => {
+            "  вопрос · `Enter` дальше · `Esc` отмена "
+        }
+        "  an answer · `Enter` adds it, empty `Enter` ends them · `Esc` cancel " => {
+            "  ответ · `Enter` добавить, пустой `Enter` закончить · `Esc` отмена "
+        }
+        "  `a` anonymous · `m` several answers · `Enter` send · `Esc` cancel " => {
+            "  `a` анонимный · `m` несколько ответов · `Enter` отправить · `Esc` отмена "
         }
         " Commands · Tab completes " => " Команды · Tab дополняет ",
         " Matches · type more, then Tab " => " Совпадения · допишите и Tab ",
