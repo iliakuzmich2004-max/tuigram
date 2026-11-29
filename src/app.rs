@@ -1767,7 +1767,7 @@ impl App {
             }
             TgEvent::ChatFound { request, found } => {
                 // Dropped if another chat was opened meanwhile.
-                if !self.finding.as_ref().is_some_and(|f| f.request == request) {
+                if self.finding.as_ref().is_none_or(|f| f.request != request) {
                     return;
                 }
                 let link = self.finding.take().and_then(|f| f.link);
@@ -6806,10 +6806,10 @@ impl App {
             inline.toggle_zoom();
             return;
         }
-        if !open
+        if open
             .messages
             .get(&message_id)
-            .is_some_and(|m| m.video.is_some())
+            .is_none_or(|m| m.video.is_none())
         {
             return;
         }
@@ -8884,7 +8884,7 @@ mod tests {
             .map(|(from, _, _)| *from)
             .unwrap();
         let cell = (app.mouse.chats.x, row);
-        drop(ids);
+        let _ = ids;
         app.on_mouse(mouse_at(MouseEventKind::ScrollDown, cell));
         assert_eq!(app.selected, Some(next));
     }
