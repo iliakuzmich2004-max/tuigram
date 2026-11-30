@@ -20,6 +20,22 @@ With Rust: `cargo binstall tuigram-cli` gets the same ready-made app.
 
 ---
 
+## This fork
+
+The `desktop-pack` branch adds, on top of upstream:
+
+- **Desktop notifications when detached.** When tuigram lives in a tmux session with no terminal attached, new-message notifications go to the desktop over D-Bus.
+- **Smooth scrolling.** The mouse wheel scrolls the history by lines (three per tick) instead of jumping by messages.
+- **Mark all read.** `R` in the chat list or a forum's topics marks the whole chat read, asking first.
+- **Scheduled messages.** `:schedule` sends what's written later.
+- **Poll wizard.** `:poll` builds a poll: question, answers one by one, then flags.
+- **Voice messages.** `V` records a voice message (Opus), shown in the composer with a red frame and a counting line; `V` again stops it, `y` sends it.
+- **Media grid.** A `/` search with `has:photo`, `has:video` or `has:media` shows the matches as a paged grid of previews instead of a list: `h`/`l` move between cells, `j`/`k` by rows, `Ctrl-d`/`Ctrl-u` turn pages, `-`/`=` change the columns (3 to 5).
+
+Each addition is its own commit, meant to become a PR upstream.
+
+---
+
 ## Why tuigram
 
 - **Your real account, not a bot.** Log in by scanning a QR code with Telegram on your phone, or with your phone number and the code Telegram sends, plus your two-step password if you have one, just like the official apps.
