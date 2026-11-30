@@ -31,6 +31,7 @@ The `desktop-pack` branch adds, on top of upstream:
 - **Poll wizard.** `:poll` builds a poll: question, answers one by one, then flags.
 - **Voice messages.** `V` records a voice message (Opus), shown in the composer with a red frame and a counting line; `V` again stops it, `y` sends it.
 - **Media grid.** A `/` search with `has:photo`, `has:video`, `has:media` or `has:note` shows the matches as a paged grid of previews instead of a list: `h`/`l` move between cells, `j`/`k` by rows, `Ctrl-d`/`Ctrl-u` turn pages, `-`/`=` change the columns (3 to 5).
+- **Video stickers.** WebM stickers show a real still frame (taken with ffmpeg) instead of a blank box, and play on loop while the cursor is on them, in kitty terminals.
 
 Each addition is its own commit, meant to become a PR upstream.
 
