@@ -9878,6 +9878,7 @@ mod tests {
                 thumbnail: None,
                 sticker: false,
             }),
+            round: false,
         };
         let mut menu = crate::search::MediaMenu::new(
             "has:photo".into(),
@@ -9968,6 +9969,7 @@ mod tests {
                 thumbnail: None,
                 sticker: false,
             }),
+            round: false,
         };
         // A file search lists, even where photos would draw.
         let mut menu = crate::search::MediaMenu::new(
@@ -11281,6 +11283,7 @@ mod tests {
             file_id: Some(42),
             downloaded: true,
             preview: None,
+            round: false,
         }];
         app.media_menu = Some(menu);
         app.focus = Focus::Messages;

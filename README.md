@@ -30,7 +30,7 @@ The `desktop-pack` branch adds, on top of upstream:
 - **Scheduled messages.** `:schedule` sends what's written later.
 - **Poll wizard.** `:poll` builds a poll: question, answers one by one, then flags.
 - **Voice messages.** `V` records a voice message (Opus), shown in the composer with a red frame and a counting line; `V` again stops it, `y` sends it.
-- **Media grid.** A `/` search with `has:photo`, `has:video` or `has:media` shows the matches as a paged grid of previews instead of a list: `h`/`l` move between cells, `j`/`k` by rows, `Ctrl-d`/`Ctrl-u` turn pages, `-`/`=` change the columns (3 to 5).
+- **Media grid.** A `/` search with `has:photo`, `has:video`, `has:media` or `has:note` shows the matches as a paged grid of previews instead of a list: `h`/`l` move between cells, `j`/`k` by rows, `Ctrl-d`/`Ctrl-u` turn pages, `-`/`=` change the columns (3 to 5).
 
 Each addition is its own commit, meant to become a PR upstream.
 
@@ -209,7 +209,7 @@ The status bar always shows the keys for where you are. The essentials:
 | `d` | Delete the selected message, for everyone or just you (asks first) |
 | `P` | Pin the selected message: in a chat with one person, for both of you or just you; in a group or channel, with or without a notification. On a pinned message, unpins it. Pinned messages show 📌 by their time, and the newest is in a bar over the chat |
 | `gp` | List the chat's pinned messages: `Enter` goes to one (`Ctrl-o` comes back), `P` unpins it |
-| `/` | Search chat names, or messages in the open chat. In a chat, filters go with the words: `from:@alice` (or `from:me`, or part of a name), `has:photo` (also `video`, `media`, `file`, `link`, `voice`, `gif`, `audio`), `before:2025-10-01` and `after:2025-09-01` (that day counts), e.g. `/from:@alice has:photo trail`. `Tab` finishes a filter's name and what it takes. A `has:photo`, `has:video` or `has:media` search shows a grid of previews: `h`/`l` a cell, `j`/`k` a row, `Ctrl-d/u` a page, `-`/`=` change the columns (3 to 5) |
+| `/` | Search chat names, or messages in the open chat. In a chat, filters go with the words: `from:@alice` (or `from:me`, or part of a name), `has:photo` (also `video`, `media`, `file`, `link`, `voice`, `gif`, `audio`), `before:2025-10-01` and `after:2025-09-01` (that day counts), e.g. `/from:@alice has:photo trail`. `Tab` finishes a filter's name and what it takes. A `has:photo`, `has:video`, `has:media` or `has:note` search shows a grid of previews: `h`/`l` a cell, `j`/`k` a row, `Ctrl-d/u` a page, `-`/`=` change the columns (3 to 5) |
 | `n` / `N` | Next older / newer match |
 | `H` | Highlight a chat |
 | `p` / `m` | Pin the selected chat to the top, or mute it, on Telegram, so your phone shows the same; again to undo. Pinned chats show 📌, muted ones 🔕 and a grey unread count |
